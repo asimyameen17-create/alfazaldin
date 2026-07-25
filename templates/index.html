@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+
+{% block title %}Al Fazal Din | Premium Real Estate & Legal Services{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Advanced Search -->
+<section class="relative h-[600px] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img alt="Al Fazal Din Corporate Storefront" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1600&q=80"/>
+        <div class="absolute inset-0 hero-gradient"></div>
+    </div>
+    
+    <div class="relative z-10 w-full max-w-7xl px-6 text-center text-white">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-secondary/90 text-white mb-6 uppercase tracking-wider">
+            <span class="material-symbols-outlined text-[14px]">shield</span>
+            Trusted for over 25 years
+        </span>
+        <h1 class="text-4xl md:text-6xl font-bold font-serif mb-6 leading-tight">
+            Finding Your Legacy, <br/>Securing Your Future.
+        </h1>
+        <p class="text-lg md:text-xl opacity-90 mb-8 max-w-2xl mx-auto font-light">
+            Premium real estate marketplace integrated with expert legal consultancy and official stamp paper services.
+        </p>
+        
+        <!-- Search Bar Form -->
+        <div class="bg-surface text-primary p-6 rounded-2xl shadow-2xl max-w-4xl mx-auto border border-slate-200">
+            <form action="/properties" method="GET">
+                <div class="flex gap-2 mb-4 border-b border-slate-200 pb-2">
+                    <label class="cursor-pointer font-semibold text-sm px-4 py-1.5 rounded-lg transition-all" id="btn-buy">
+                        <input type="radio" name="purpose" value="Buy" checked class="hidden" onclick="selectPurpose('Buy')">
+                        <span class="text-secondary" id="text-buy">Buy Property</span>
+                    </label>
+                    <label class="cursor-pointer font-semibold text-sm px-4 py-1.5 rounded-lg transition-all" id="btn-rent">
+                        <input type="radio" name="purpose" value="Rent" class="hidden" onclick="selectPurpose('Rent')">
+                        <span class="text-slate-500" id="text-rent">Rent Property</span>
+                    </label>
+                </div>
+                
+                <script>
+                    function selectPurpose(purpose) {
+                        const textBuy = document.getElementById('text-buy');
+                        const textRent = document.getElementById('text-rent');
+                        if (purpose === 'Buy') {
+                            textBuy.className = 'text-secondary font-bold';
+                            textRent.className = 'text-slate-500';
+                        } else {
+                            textRent.className = 'text-secondary font-bold';
+                            textBuy.className = 'text-slate-500';
+                        }
+                    }
+                </script>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-left">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">Location</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-[20px]">location_on</span>
+                            <input name="location" class="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/25 focus:border-secondary text-sm" placeholder="Enter city or area..." type="text"/>
+                        </div>
+                    </div>
+                    
+                    <div class="text-left">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">Property Type</label>
+                        <select name="property_type" class="w-full px-4 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/25 focus:border-secondary text-sm bg-white">
+                            <option value="Any Type">Any Type</option>
+                            <option value="Houses">Houses</option>
+                            <option value="Apartments">Apartments</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Plots/Land">Plots/Land</option>
+                        </select>
+                    </div>
+                    
+                    <div class="text-left">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wider">Beds</label>
+                        <select name="beds" class="w-full px-4 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/25 focus:border-secondary text-sm bg-white">
+                            <option value="">Any Beds</option>
+                            <option value="1">1 Bed</option>
+                            <option value="2">2 Beds</option>
+                            <option value="3">3 Beds</option>
+                            <option value="4">4 Beds</option>
+                            <option value="5">5+ Beds</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-secondary hover:bg-secondary-hover text-white py-2.5 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 shadow-lg shadow-secondary/15 text-sm">
+                            <span class="material-symbols-outlined text-[20px]">search</span>
+                            Find Property
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- List Your Property for Free Banner -->
+<section class="py-12 bg-slate-100 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col lg:flex-row justify-between items-center gap-8">
+            <div class="max-w-xl">
+                <h2 class="text-2xl md:text-3xl font-bold font-serif mb-3 text-slate-900">List Your Property for Free</h2>
+                <p class="text-slate-600 text-sm">
+                    Are you an owner looking to sell or rent? Reach thousands of verified buyers directly without any broker commissions or hidden agency fees.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 flex-grow max-w-3xl">
+                <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+                        <span class="font-bold text-secondary text-sm">1</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-900">Add Details</p>
+                        <p class="text-xs text-slate-500">Provide features &amp; area</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+                        <span class="font-bold text-secondary text-sm">2</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-900">Upload Photos</p>
+                        <p class="text-xs text-slate-500">Add beautiful listing images</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+                        <span class="font-bold text-secondary text-sm">3</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-900">Go Live</p>
+                        <p class="text-xs text-slate-500">Instant reach to buyers</p>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="/add-property" class="bg-primary hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-semibold transition-all shadow-md shrink-0 text-sm">
+                Start Listing Now
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Property Grid: Featured Listings -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <span class="text-secondary text-sm font-semibold uppercase tracking-wider">Top Selections</span>
+                <h2 class="text-3xl font-bold font-serif text-slate-900 mt-1">Featured Properties</h2>
+                <p class="text-slate-500 text-sm">Handpicked premium properties backed by legal verification.</p>
+            </div>
+            <a class="text-secondary hover:text-secondary-hover font-semibold text-sm flex items-center gap-1 hover:underline" href="/properties">
+                View All Properties 
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {% for prop in properties %}
+            <div class="group border border-slate-200 bg-white rounded-2xl overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col h-full">
+                <div class="relative h-64 bg-slate-100 overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="{{ prop.image_url }}" alt="{{ prop.title }}"/>
+                    <div class="absolute top-4 left-4 bg-secondary text-white px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider shadow">
+                        For {{ prop.purpose }}
+                    </div>
+                    {% if prop.is_verified %}
+                    <div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1 shadow">
+                        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        Verified
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="p-6 flex-grow flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-slate-900 font-serif">
+                                PKR {% if prop.price >= 10000000 %}{{ "{:,.2f}".format(prop.price / 10000000) }} Crore{% elif prop.price >= 100000 %}{{ "{:,.2f}".format(prop.price / 100000) }} Lakh{% else %}{{ "{:,.0f}".format(prop.price) }}{% endif %}
+                                {% if prop.purpose == 'Rent' %}<span class="text-xs text-slate-500 font-sans font-normal">/ month</span>{% endif %}
+                            </h3>
+                            <div class="stamp-badge">
+                                <span class="material-symbols-outlined text-secondary text-[20px]">
+                                    {% if prop.property_type == 'Houses' %}home{% elif prop.property_type == 'Apartments' %}apartment{% elif prop.property_type == 'Plots/Land' %}landscape{% else %}business{% endif %}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <h4 class="text-sm font-semibold text-slate-700 mb-1 hover:text-secondary">
+                            <a href="/properties/{{ prop.id }}">{{ prop.title }}</a>
+                        </h4>
+                        
+                        <p class="text-xs text-slate-500 flex items-center gap-1 mb-4">
+                            <span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+                            {{ prop.location }}
+                        </p>
+                    </div>
+                    
+                    <div class="border-t border-slate-100 pt-4 flex justify-between text-slate-500 text-xs">
+                        {% if prop.beds > 0 or prop.baths > 0 %}
+                        <div class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">bed</span>
+                            {{ prop.beds }} Beds
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">bathtub</span>
+                            {{ prop.baths }} Baths
+                        </div>
+                        {% else %}
+                        <div class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">category</span>
+                            {{ prop.property_type }}
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">history_edu</span>
+                            Deed Clear
+                        </div>
+                        {% endif %}
+                        <div class="flex items-center gap-1 font-semibold text-slate-700">
+                            <span class="material-symbols-outlined text-[16px]">square_foot</span>
+                            {{ prop.area }} Sqft
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Legal Services & Stamp Vendor Specialization -->
+<section class="py-16 bg-primary text-white overflow-hidden relative">
+    <div class="absolute right-0 top-0 w-1/3 h-full opacity-5 pointer-events-none">
+        <span class="material-symbols-outlined text-[400px] absolute -right-20 -top-20">gavel</span>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-secondary text-sm font-semibold uppercase tracking-wider">Expertise &amp; Integrity</span>
+                <h2 class="text-3xl md:text-5xl font-bold font-serif mt-2 mb-6 leading-tight">
+                    Institutional Stability in <br/>Every Transaction.
+                </h2>
+                <p class="text-base text-slate-300 mb-8 leading-relaxed font-light">
+                    As official Associates &amp; Stamp Vendors, we bridge the gap between finding premium property and executing perfect legal paperwork. Our in-house real estate attorneys ensure that every registry, deed, and mutation is processed seamlessly.
+                </p>
+                
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary text-xl">verified</span>
+                        <span class="text-sm font-medium text-slate-200">Pre-Verified Property Title Documentation</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary text-xl">ink_pen</span>
+                        <span class="text-sm font-medium text-slate-200">Official Stamp Paper Issuance &amp; Deed Writing</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary text-xl">account_balance</span>
+                        <span class="text-sm font-medium text-slate-200">Power of Attorney &amp; Legal Heirship Registries</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-secondary text-xl">history_edu</span>
+                        <span class="text-sm font-medium text-slate-200">End-to-End Land Mutation and Registry Services</span>
+                    </li>
+                </ul>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="/legal" class="bg-secondary hover:bg-secondary-hover text-white px-6 py-3 rounded-xl font-semibold transition-all text-sm shadow-lg shadow-secondary/15">
+                        Book Consultation
+                    </a>
+                    <a href="/legal#stamp-pricing" class="border border-slate-700 hover:bg-white/5 text-white px-6 py-3 rounded-xl font-semibold transition-all text-sm">
+                        View Stamp Rates
+                    </a>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
+                    <div class="text-4xl md:text-5xl font-bold font-serif text-secondary mb-2">25+</div>
+                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Years of Trust</div>
+                </div>
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
+                    <div class="text-4xl md:text-5xl font-bold font-serif text-secondary mb-2">10k+</div>
+                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Legal Deeds Drafted</div>
+                </div>
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
+                    <div class="text-4xl md:text-5xl font-bold font-serif text-secondary mb-2">15+</div>
+                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-widest">In-house Legal Experts</div>
+                </div>
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
+                    <div class="text-4xl md:text-5xl font-bold font-serif text-secondary mb-2">99%</div>
+                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Deed Verification Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Banner -->
+<section class="py-16 bg-slate-50 border-t border-slate-100 text-center">
+    <div class="max-w-3xl mx-auto px-6">
+        <h2 class="text-3xl font-bold font-serif mb-4 text-slate-900">Are you looking to Sell or Buy?</h2>
+        <p class="text-slate-600 mb-8 text-sm max-w-lg mx-auto">
+            Book an appointment with our field experts and legal advisors today. Get professional property valuation and clean documentation assistance.
+        </p>
+        <div class="flex justify-center gap-4">
+            <a href="/legal" class="bg-primary hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-semibold transition-all text-sm">
+                Get Legal Advice
+            </a>
+            <a href="/properties" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-6 py-3 rounded-xl font-semibold transition-all text-sm shadow-sm">
+                Browse Properties
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,372 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Al Fazal Din{% endblock %}
+
+{% block content %}
+<div class="bg-slate-100 min-h-screen py-10">
+    <div class="max-w-7xl mx-auto px-6">
+        
+        <!-- Dashboard Header -->
+        <div class="flex justify-between items-center mb-8 border-b border-slate-200 pb-4">
+            <div>
+                <h1 class="text-3xl font-bold font-serif text-slate-900">Admin Control Center</h1>
+                <p class="text-slate-500 text-xs">Manage property ads, client inquiries, and stamp/legal consultation schedules.</p>
+            </div>
+            <a href="/add-property" class="bg-secondary hover:bg-secondary-hover text-white px-4 py-2 rounded-xl font-semibold text-xs transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">add</span> Add Property
+            </a>
+        </div>
+
+        <!-- Stats Overview Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-2xl">list_alt</span>
+                </div>
+                <div>
+                    <p class="text-[10px] uppercase font-semibold text-slate-400">Total Listings</p>
+                    <p class="text-2xl font-bold text-slate-800" id="stat-total">{{ stats.total_listings }}</p>
+                </div>
+            </div>
+            
+            <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-2xl">verified</span>
+                </div>
+                <div>
+                    <p class="text-[10px] uppercase font-semibold text-slate-400">Verified Ads</p>
+                    <p class="text-2xl font-bold text-slate-800" id="stat-verified">{{ stats.verified_listings }}</p>
+                </div>
+            </div>
+            
+            <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-2xl">mail</span>
+                </div>
+                <div>
+                    <p class="text-[10px] uppercase font-semibold text-slate-400">Total Inquiries</p>
+                    <p class="text-2xl font-bold text-slate-800" id="stat-inquiries">{{ stats.total_inquiries }}</p>
+                </div>
+            </div>
+            
+            <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-purple-50 border border-purple-100 text-purple-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-2xl">gavel</span>
+                </div>
+                <div>
+                    <p class="text-[10px] uppercase font-semibold text-slate-400">Pending Bookings</p>
+                    <p class="text-2xl font-bold text-slate-800" id="stat-consultations">{{ stats.pending_consultations }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Controls -->
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden mb-8">
+            <div class="flex border-b border-slate-200 bg-slate-50">
+                <button onclick="switchTab('listings')" id="tab-listings-btn" class="px-6 py-4 font-semibold text-xs border-b-2 border-secondary text-secondary hover:text-secondary-hover focus:outline-none transition-all flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]">real_estate_agent</span>
+                    Manage Property Listings
+                </button>
+                <button onclick="switchTab('inquiries')" id="tab-inquiries-btn" class="px-6 py-4 font-semibold text-xs border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none transition-all flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]">forum</span>
+                    Client Inquiries
+                </button>
+                <button onclick="switchTab('consultations')" id="tab-consultations-btn" class="px-6 py-4 font-semibold text-xs border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none transition-all flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]">gavel</span>
+                    Legal Consultations
+                </button>
+            </div>
+
+            <!-- TAB CONTENT: LISTINGS -->
+            <div id="tab-listings" class="p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                                <th class="p-3 font-semibold">Property</th>
+                                <th class="p-3 font-semibold">Location</th>
+                                <th class="p-3 font-semibold">Price (PKR)</th>
+                                <th class="p-3 font-semibold">Owner Info</th>
+                                <th class="p-3 font-semibold">Status/Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700" id="listings-tbody">
+                            {% for prop in properties %}
+                            <tr class="hover:bg-slate-50" id="property-row-{{ prop.id }}">
+                                <td class="p-3">
+                                    <div class="flex items-center gap-3">
+                                        <img src="{{ prop.image_url }}" class="w-12 h-10 object-cover rounded-lg border border-slate-200" alt="">
+                                        <div>
+                                            <a href="/properties/{{ prop.id }}" class="font-semibold text-slate-800 hover:underline line-clamp-1">{{ prop.title }}</a>
+                                            <span class="text-[9px] font-semibold text-secondary uppercase bg-amber-50 px-1.5 py-0.5 rounded">{{ prop.property_type }} • {{ prop.purpose }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-3 text-slate-500 truncate max-w-[150px]">{{ prop.location }}</td>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    {{ "{:,.0f}".format(prop.price) }}
+                                </td>
+                                <td class="p-3">
+                                    <p class="font-medium">{{ prop.owner_name }}</p>
+                                    <p class="text-[10px] text-slate-400">{{ prop.owner_phone }}</p>
+                                </td>
+                                <td class="p-3 space-x-1 whitespace-nowrap">
+                                    <!-- Verification Button -->
+                                    <button onclick="toggleVerification({{ prop.id }}, {{ 'false' if prop.is_verified else 'true' }})" id="btn-verify-{{ prop.id }}" class="px-2.5 py-1 rounded-lg font-semibold text-[10px] transition-colors {% if prop.is_verified %}bg-emerald-50 text-emerald-700 hover:bg-emerald-100{% else %}bg-amber-50 text-amber-700 hover:bg-amber-100{% endif %}">
+                                        {% if prop.is_verified %}Verified{% else %}Unverified{% endif %}
+                                    </button>
+                                    
+                                    <!-- Feature Toggle Button -->
+                                    <button onclick="toggleFeatured({{ prop.id }}, {{ 'false' if prop.is_featured else 'true' }})" id="btn-feature-{{ prop.id }}" class="px-2.5 py-1 rounded-lg font-semibold text-[10px] transition-colors {% if prop.is_featured %}bg-purple-50 text-purple-700 hover:bg-purple-100{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+                                        {% if prop.is_featured %}Featured{% else %}Standard{% endif %}
+                                    </button>
+
+                                    <!-- Delete Button -->
+                                    <button onclick="deleteProperty({{ prop.id }})" class="px-2 py-1 rounded-lg font-semibold text-[10px] bg-red-50 text-red-700 hover:bg-red-100 transition-colors">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: INQUIRIES -->
+            <div id="tab-inquiries" class="hidden p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                                <th class="p-3 font-semibold">Property</th>
+                                <th class="p-3 font-semibold">Client Info</th>
+                                <th class="p-3 font-semibold">Message</th>
+                                <th class="p-3 font-semibold">Date</th>
+                                <th class="p-3 font-semibold">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700" id="inquiries-tbody">
+                            {% for inquiry in inquiries %}
+                            <tr class="hover:bg-slate-50" id="inquiry-row-{{ inquiry.id }}">
+                                <td class="p-3">
+                                    {% if inquiry.property %}
+                                    <a href="/properties/{{ inquiry.property.id }}" class="font-semibold text-slate-800 hover:underline line-clamp-1">{{ inquiry.property.title }}</a>
+                                    <span class="text-[9px] text-slate-400">ID: {{ inquiry.property.id }}</span>
+                                    {% else %}
+                                    <span class="text-red-500 font-semibold">Property Deleted</span>
+                                    {% endif %}
+                                </td>
+                                <td class="p-3">
+                                    <p class="font-semibold text-slate-800">{{ inquiry.client_name }}</p>
+                                    <p class="text-[10px] text-slate-400">{{ inquiry.client_email }} • {{ inquiry.client_phone }}</p>
+                                </td>
+                                <td class="p-3 text-slate-600 max-w-[200px] whitespace-pre-wrap">{{ inquiry.message }}</td>
+                                <td class="p-3 text-slate-400 text-[10px]">{{ inquiry.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td class="p-3">
+                                    <button onclick="deleteInquiry({{ inquiry.id }})" class="px-2 py-1 rounded-lg font-semibold text-[10px] bg-red-50 text-red-700 hover:bg-red-100 transition-colors">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: CONSULTATIONS -->
+            <div id="tab-consultations" class="hidden p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                                <th class="p-3 font-semibold">Client Details</th>
+                                <th class="p-3 font-semibold">Service Requested</th>
+                                <th class="p-3 font-semibold">Date Preferred</th>
+                                <th class="p-3 font-semibold">Message</th>
+                                <th class="p-3 font-semibold">Status/Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700" id="consultations-tbody">
+                            {% for c in consultations %}
+                            <tr class="hover:bg-slate-50" id="consultation-row-{{ c.id }}">
+                                <td class="p-3">
+                                    <p class="font-semibold text-slate-800">{{ c.client_name }}</p>
+                                    <p class="text-[10px] text-slate-400">{{ c.client_email }} • {{ c.client_phone }}</p>
+                                </td>
+                                <td class="p-3">
+                                    <span class="px-2 py-0.5 rounded font-semibold text-[10px] bg-amber-50 text-secondary uppercase border border-amber-100">
+                                        {{ c.service_type }}
+                                    </span>
+                                </td>
+                                <td class="p-3 font-medium text-slate-700">{{ c.preferred_date }}</td>
+                                <td class="p-3 text-slate-600 max-w-[200px] whitespace-pre-wrap">{{ c.message or '-' }}</td>
+                                <td class="p-3 space-x-1 whitespace-nowrap">
+                                    <button onclick="toggleConsultationStatus({{ c.id }}, '{% if c.status == 'Pending' %}Completed{% else %}Pending{% endif %}')" id="btn-cstatus-{{ c.id }}" class="px-2.5 py-1 rounded-lg font-semibold text-[10px] transition-colors {% if c.status == 'Completed' %}bg-emerald-50 text-emerald-700 hover:bg-emerald-100{% else %}bg-purple-50 text-purple-700 hover:bg-purple-100{% endif %}">
+                                        {{ c.status }}
+                                    </button>
+                                    <button onclick="deleteConsultation({{ c.id }})" class="px-2 py-1 rounded-lg font-semibold text-[10px] bg-red-50 text-red-700 hover:bg-red-100 transition-colors">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript Dashboard Functionality -->
+<script>
+    // Tab switching
+    function switchTab(tabName) {
+        const tabs = ['listings', 'inquiries', 'consultations'];
+        tabs.forEach(t => {
+            document.getElementById('tab-' + t).classList.add('hidden');
+            document.getElementById('tab-' + t + '-btn').className = "px-6 py-4 font-semibold text-xs border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none transition-all flex items-center gap-1.5";
+        });
+        
+        document.getElementById('tab-' + tabName).classList.remove('hidden');
+        document.getElementById('tab-' + tabName + '-btn').className = "px-6 py-4 font-semibold text-xs border-b-2 border-secondary text-secondary hover:text-secondary-hover focus:outline-none transition-all flex items-center gap-1.5";
+    }
+
+    // Toggle property verification
+    async function toggleVerification(id, newStatus) {
+        try {
+            const res = await fetch(`/api/admin/properties/${id}/verify?verified=${newStatus}`, { method: 'POST' });
+            const data = await res.json();
+            if (data.status === 'success') {
+                const btn = document.getElementById(`btn-verify-${id}`);
+                if (data.is_verified) {
+                    btn.className = "px-2.5 py-1 rounded-lg font-semibold text-[10px] bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors";
+                    btn.textContent = "Verified";
+                    btn.setAttribute('onclick', `toggleVerification(${id}, false)`);
+                } else {
+                    btn.className = "px-2.5 py-1 rounded-lg font-semibold text-[10px] bg-amber-50 text-amber-700 hover:bg-amber-100 transition-colors";
+                    btn.textContent = "Unverified";
+                    btn.setAttribute('onclick', `toggleVerification(${id}, true)`);
+                }
+                
+                // Update stats counter
+                const statVerified = document.getElementById('stat-verified');
+                let count = parseInt(statVerified.textContent);
+                statVerified.textContent = data.is_verified ? count + 1 : count - 1;
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    // Toggle property featured
+    async function toggleFeatured(id, newStatus) {
+        try {
+            const res = await fetch(`/api/admin/properties/${id}/feature?featured=${newStatus}`, { method: 'POST' });
+            const data = await res.json();
+            if (data.status === 'success') {
+                const btn = document.getElementById(`btn-feature-${id}`);
+                if (data.is_featured) {
+                    btn.className = "px-2.5 py-1 rounded-lg font-semibold text-[10px] bg-purple-50 text-purple-700 hover:bg-purple-100 transition-colors";
+                    btn.textContent = "Featured";
+                    btn.setAttribute('onclick', `toggleFeatured(${id}, false)`);
+                } else {
+                    btn.className = "px-2.5 py-1 rounded-lg font-semibold text-[10px] bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors";
+                    btn.textContent = "Standard";
+                    btn.setAttribute('onclick', `toggleFeatured(${id}, true)`);
+                }
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    // Delete property listing
+    async function deleteProperty(id) {
+        if (!confirm("Are you sure you want to permanently delete this property listing?")) return;
+        try {
+            const res = await fetch(`/api/admin/properties/${id}`, { method: 'DELETE' });
+            const data = await res.json();
+            if (data.status === 'success') {
+                document.getElementById(`property-row-${id}`).remove();
+                
+                // Update stats counter
+                const statTotal = document.getElementById('stat-total');
+                statTotal.textContent = parseInt(statTotal.textContent) - 1;
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    // Delete customer inquiry
+    async function deleteInquiry(id) {
+        if (!confirm("Are you sure you want to delete this client inquiry record?")) return;
+        try {
+            const res = await fetch(`/api/admin/inquiries/${id}`, { method: 'DELETE' });
+            const data = await res.json();
+            if (data.status === 'success') {
+                document.getElementById(`inquiry-row-${id}`).remove();
+                
+                // Update stats counter
+                const statInquiries = document.getElementById('stat-inquiries');
+                statInquiries.textContent = parseInt(statInquiries.textContent) - 1;
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    // Toggle consultation status
+    async function toggleConsultationStatus(id, newStatus) {
+        try {
+            const res = await fetch(`/api/admin/consultations/${id}/status?status=${newStatus}`, { method: 'POST' });
+            const data = await res.json();
+            if (data.status === 'success') {
+                const btn = document.getElementById(`btn-cstatus-${id}`);
+                btn.textContent = data.new_status;
+                
+                const statConsultations = document.getElementById('stat-consultations');
+                let count = parseInt(statConsultations.textContent);
+                
+                if (data.new_status === 'Completed') {
+                    btn.className = "px-2.5 py-1 rounded-lg font-semibold text-[10px] bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors";
+                    btn.setAttribute('onclick', `toggleConsultationStatus(${id}, 'Pending')`);
+                    statConsultations.textContent = count - 1;
+                } else {
+                    btn.className = "px-2.5 py-1 rounded-lg font-semibold text-[10px] bg-purple-50 text-purple-700 hover:bg-purple-100 transition-colors";
+                    btn.setAttribute('onclick', `toggleConsultationStatus(${id}, 'Completed')`);
+                    statConsultations.textContent = count + 1;
+                }
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    // Delete consultation booking
+    async function deleteConsultation(id) {
+        if (!confirm("Are you sure you want to delete this consultation appointment slot?")) return;
+        try {
+            const res = await fetch(`/api/admin/consultations/${id}`, { method: 'DELETE' });
+            const data = await res.json();
+            if (data.status === 'success') {
+                const row = document.getElementById(`consultation-row-${id}`);
+                const btn = document.getElementById(`btn-cstatus-${id}`);
+                
+                // If it was pending, update stats
+                if (btn.textContent.trim() === 'Pending') {
+                    const statConsultations = document.getElementById('stat-consultations');
+                    statConsultations.textContent = parseInt(statConsultations.textContent) - 1;
+                }
+                
+                row.remove();
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }
+</script>
+{% endblock %}

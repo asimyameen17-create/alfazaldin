@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Legal &amp; Stamp Vendor Services | Al Fazal Din{% endblock %}
+
+{% block content %}
+<div class="bg-slate-50 min-h-screen py-12">
+    <div class="max-w-7xl mx-auto px-6">
+        
+        <!-- Status Banner -->
+        {% if request.query_params.get('status') == 'success' %}
+        <div class="mb-10 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-center gap-3 shadow-sm">
+            <span class="material-symbols-outlined text-emerald-600">check_circle</span>
+            <div>
+                <span class="font-semibold">Consultation Booked Successfully!</span> Our legal associate registry team has locked your preferred slot. We will confirm the appointment time with you via telephone shortly.
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Hero header -->
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-secondary text-sm font-semibold uppercase tracking-wider">Associates &amp; Stamp Vendors</span>
+            <h1 class="text-4xl md:text-5xl font-bold font-serif text-slate-900 mt-2 mb-4">Professional Legal Excellence</h1>
+            <p class="text-slate-600 text-base leading-relaxed">
+                As official licensed vendors and associates, we provide comprehensive real estate legal auditing, registry drafting, and verified stamp paper issuance, bringing unmatched stability to your investments.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Services Listings -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <!-- Stamp Papers -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row gap-6">
+                    <div class="stamp-badge border-secondary bg-amber-50 shrink-0 w-16 h-16 self-start">
+                        <span class="material-symbols-outlined text-secondary text-3xl">ink_pen</span>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="font-serif text-xl font-bold text-slate-900">Official Stamp Paper Issuance</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Authorized stamp paper vendors offering both Judicial and Non-Judicial stamp papers of all denominations (PKR 50 to PKR 100,000) for agreements, affidavits, declarations, declarations of trust, power of attorneys, and sale deeds.
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-xs text-slate-500 space-y-2">
+                            <h4 class="font-bold text-slate-700 uppercase tracking-wider text-[10px]">Required Details for Stamp Paper:</h4>
+                            <ul class="list-disc pl-4 space-y-1">
+                                <li>Original CNIC copies of First Party and Second Party</li>
+                                <li>Detailed purpose of agreement or affidavit</li>
+                                <li>Biometric verification (available at our office desk)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deed Drafting -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row gap-6">
+                    <div class="stamp-badge border-secondary bg-amber-50 shrink-0 w-16 h-16 self-start">
+                        <span class="material-symbols-outlined text-secondary text-3xl">description</span>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="font-serif text-xl font-bold text-slate-900">Registry &amp; Deed Drafting</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Our team of experienced property lawyers drafts bespoke agreements tailored to Pakistan's regulatory framework. We prepare:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700 font-medium">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+                                Sale Deeds (Bayanama)
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+                                Rent/Lease Agreements
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+                                Gift Deeds (Hiba-Nama)
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+                                Partnership &amp; Joint Ventures
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mutation and Verification -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row gap-6">
+                    <div class="stamp-badge border-secondary bg-amber-50 shrink-0 w-16 h-16 self-start">
+                        <span class="material-symbols-outlined text-secondary text-3xl">gavel</span>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="font-serif text-xl font-bold text-slate-900">Mutation &amp; Title Verification</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Complete documentation clearance before you pay. We coordinate with local land records authorities (Patwari, Arazi Record Center, LDA, CDA, DHA) to fetch authenticated registry data (Fard) and file for property mutation (Intiqal) post-sale.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pricing & Denominations Rates table -->
+                <div id="stamp-pricing" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <h3 class="font-serif text-lg font-bold text-slate-900 mb-4 border-b border-slate-100 pb-2">Common Stamp Paper Denominations</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                                    <th class="p-3 font-semibold">Purpose</th>
+                                    <th class="p-3 font-semibold">Usual Denomination</th>
+                                    <th class="p-3 font-semibold">Processing Fee</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-700 divide-y divide-slate-100">
+                                <tr>
+                                    <td class="p-3">Tenancy/Rent Agreement</td>
+                                    <td class="p-3">PKR 1,200 (E-Stamp)</td>
+                                    <td class="p-3">PKR 500</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3">General Power of Attorney</td>
+                                    <td class="p-3">PKR 2,000 (E-Stamp)</td>
+                                    <td class="p-3">PKR 1,000</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3">Affidavit (General statement)</td>
+                                    <td class="p-3">PKR 100 - 500</td>
+                                    <td class="p-3">PKR 200</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3">Property Sale Deed (Transfer)</td>
+                                    <td class="p-3">3% of DC Rate (E-Stamp)</td>
+                                    <td class="p-3">PKR 5,000 - 15,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking form sidebar -->
+            <div class="w-full lg:col-span-1">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm sticky top-24 space-y-4">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h3 class="font-serif text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-secondary">calendar_month</span>
+                            Book Consultation
+                        </h3>
+                        <p class="text-slate-500 text-xs mt-1">Select a date for registry or deed advice.</p>
+                    </div>
+
+                    <form action="/api/consultations" method="POST" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Full Name</label>
+                            <input type="text" name="client_name" required class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/25 focus:border-secondary text-xs" placeholder="Muhammad Yousuf">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Email Address</label>
+                            <input type="email" name="client_email" required class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/25 focus:border-secondary text-xs" placeholder="yousuf@example.com">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Phone Number</label>
+                            <input type="text" name="client_phone" required class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/25 focus:border-secondary text-xs" placeholder="0300-1234567">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Service Type</label>
+                            <select name="service_type" required class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/25 focus:border-secondary text-xs bg-white text-slate-700">
+                                <option value="Stamp Paper">Stamp Paper Issuance</option>
+                                <option value="Deed Drafting">Deed/Registry Drafting</option>
+                                <option value="Power of Attorney">Power of Attorney</option>
+                                <option value="Registry">Registry Verification</option>
+                                <option value="Mutation">Mutation (Intiqal) assistance</option>
+                                <option value="Consultation">General Property Legal Consultation</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Preferred Appointment Date</label>
+                            <input type="date" name="preferred_date" required class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/25 focus:border-secondary text-xs text-slate-700">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">Tell us about your requirements</label>
+                            <textarea name="message" rows="3" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-secondary/25 focus:border-secondary text-xs" placeholder="Brief explanation of deeds or stamp papers needed..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-secondary hover:bg-secondary-hover text-white py-2.5 rounded-xl font-semibold transition-all text-xs shadow-md shadow-secondary/15 flex items-center justify-center gap-1.5">
+                            <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                            Schedule Appointment
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
